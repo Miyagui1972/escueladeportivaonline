@@ -1,0 +1,231 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 140 33% 2%;
+    --foreground: 120 60% 97%;
+
+    --card: 150 30% 5%;
+    --card-foreground: 120 60% 97%;
+
+    --popover: 150 30% 5%;
+    --popover-foreground: 120 60% 97%;
+
+    --primary: 142 71% 45%;
+    --primary-foreground: 150 75% 5%;
+
+    --secondary: 150 20% 10%;
+    --secondary-foreground: 120 60% 97%;
+
+    --muted: 150 20% 10%;
+    --muted-foreground: 143 14% 50%;
+
+    --accent: 82 85% 67%;
+    --accent-foreground: 150 75% 5%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 120 60% 97%;
+
+    --border: 150 25% 16%;
+    --input: 150 25% 19%;
+    --ring: 142 71% 45%;
+
+    --radius: 0.75rem;
+
+    --chart-1: 142 71% 45%;
+    --chart-2: 82 85% 67%;
+    --chart-3: 199 89% 60%;
+    --chart-4: 43 96% 56%;
+    --chart-5: 0 72% 51%;
+  }
+
+  .dark {
+    --background: 140 33% 2%;
+    --foreground: 120 60% 97%;
+
+    --card: 150 30% 5%;
+    --card-foreground: 120 60% 97%;
+
+    --popover: 150 30% 5%;
+    --popover-foreground: 120 60% 97%;
+
+    --primary: 142 71% 45%;
+    --primary-foreground: 150 75% 5%;
+
+    --secondary: 150 20% 10%;
+    --secondary-foreground: 120 60% 97%;
+
+    --muted: 150 20% 10%;
+    --muted-foreground: 143 14% 50%;
+
+    --accent: 82 85% 67%;
+    --accent-foreground: 150 75% 5%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 120 60% 97%;
+
+    --border: 150 25% 16%;
+    --input: 150 25% 19%;
+    --ring: 142 71% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans), system-ui, sans-serif;
+  }
+}
+
+/* ===== Night Pitch — global motion & utilities ===== */
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display), 'Impact', sans-serif;
+  }
+}
+
+/* Button animations */
+.btn-pitch {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #34D670, #16A34A);
+  color: #03200E;
+  box-shadow: 0 10px 30px -10px rgba(34,197,94,.7), inset 0 1px 0 rgba(255,255,255,.35);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-pitch::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent);
+  transform: skewX(-20deg);
+  animation: shine 3.2s ease-in-out infinite;
+}
+.btn-pitch:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 40px -10px rgba(34,197,94,.9), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.btn-pitch:active {
+  transform: scale(0.98);
+}
+
+/* Ghost button */
+.btn-ghost-pitch {
+  transition: all 0.2s;
+}
+.btn-ghost-pitch:hover {
+  border-color: rgba(34,197,94,.6);
+  color: #4ADE80;
+  background: rgba(34,197,94,.06);
+}
+
+/* Icon tile */
+.icon-tile {
+  transform: rotate(-6deg);
+  transition: transform 0.35s cubic-bezier(.34,1.56,.64,1);
+}
+.icon-tile > * {
+  transform: rotate(6deg);
+}
+.group:hover .icon-tile,
+.card-hover:hover .icon-tile {
+  transform: rotate(0deg) scale(1.08);
+}
+.group:hover .icon-tile > *,
+.card-hover:hover .icon-tile > * {
+  animation: wiggle 0.6s ease-in-out;
+}
+
+/* Card hover */
+.card-hover {
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(34,197,94,.45);
+  box-shadow: 0 18px 40px -18px rgba(34,197,94,.35);
+}
+
+/* Keyframes */
+@keyframes shine {
+  0% { left: -60%; }
+  55%, 100% { left: 130%; }
+}
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-14deg); }
+  50% { transform: rotate(12deg); }
+  75% { transform: rotate(-6deg); }
+}
+@keyframes ring-pulse {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes keyturn {
+  0%, 70%, 100% { transform: rotate(0deg); }
+  80% { transform: rotate(-25deg); }
+  90% { transform: rotate(10deg); }
+}
+@keyframes nudge-arrow {
+  0%, 70%, 100% { transform: translateX(0); }
+  80% { transform: translateX(4px); }
+  90% { transform: translateX(-1px); }
+}
+
+.pulse-ring {
+  position: relative;
+}
+.pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid #22C55E;
+  animation: ring-pulse 2.4s ease-out infinite;
+}
+
+.marquee-strip {
+  animation: marquee 40s linear infinite;
+}
+
+.floaty {
+  animation: floaty 4s ease-in-out infinite;
+}
+
+.pitch-lines {
+  background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0 1px, transparent 1px 64px);
+}
+
+/* Arrow slide on hover */
+.btn-pitch:hover .arrow-slide,
+.btn-ghost-pitch:hover .arrow-slide {
+  transform: translateX(4px);
+}
+.arrow-slide {
+  transition: transform 0.2s;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

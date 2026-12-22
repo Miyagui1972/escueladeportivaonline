@@ -1,0 +1,45 @@
+# ---- Dependencias ----
+node_modules/
+**/node_modules/
+.pnp
+.pnp.js
+.yarn/cache
+.yarn/install-state.gz
+.yarn/build-state.yml
+
+# ---- Build / Next.js ----
+.next/
+out/
+build/
+dist/
+.build/
+.deploy/
+*.tsbuildinfo
+next-env.d.ts
+
+# ---- Entorno y secretos ----
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# ---- Logs ----
+.logs/
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ---- Prisma ----
+prisma/*.db
+prisma/migrations/dev.db*
+
+# ---- Sistema / editor ----
+.DS_Store
+*.nfs*
+.vscode/
+.idea/
+
+# ---- Archivos empaquetados ----
+*.zip
